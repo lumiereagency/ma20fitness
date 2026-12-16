@@ -41,6 +41,7 @@ window.LINKS = {
   AULA_LINK: "aula/",                 // site com quiz (já está neste domínio)
   WHATSAPP: "5511937729286",                       // recepção, só números com DDI e DDD (ex.: 5511999998888)
   WHATSAPP_MSG: "Olá! Vim pelo link da bio e quero saber mais sobre a MA20.",
+  LOJA_LINK: "https://www.usepz.com.br/",  // loja oficial PZ, a marca do Marcos
   MAPS_LINK: "https://maps.google.com/?q=MA20+Fitness+Caieiras",
   APP_EM_BREVE: true,                 // card do app de janeiro (leva para o Grupo VIP)
   REDES: {                            // deixe "" para esconder
@@ -190,6 +191,17 @@ a{color:inherit;text-decoration:none}
 @keyframes shine{0%{transform:translateX(-120%)}38%,100%{transform:translateX(120%)}}
 .aula::before{background:radial-gradient(220px circle at var(--mx) var(--my),rgba(255,255,255,.25),transparent 60%)}
 
+/* loja PZ: editorial preto e branco */
+.loja{border:0;background:#F4F4F2;color:#0A0A0A}
+.loja .ic{background:#0A0A0A;border:0;color:#fff}
+.loja span.s{color:#555}
+.loja .pill{color:#0A0A0A}
+.loja .pill::before{background:#0A0A0A;animation:none}
+.loja .go{background:#0A0A0A;color:#fff}
+.loja:hover .go{background:var(--or);color:#140800}
+.loja::before{background:radial-gradient(220px circle at var(--mx) var(--my),rgba(255,113,1,.18),transparent 60%)}
+.loja .tx b{letter-spacing:-.02em}
+
 /* em breve */
 .soon{border-style:dashed;border-color:var(--line2);background:rgba(255,255,255,.015)}
 .tag{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amb);border:1px solid rgba(242,163,31,.45);border-radius:99px;padding:2px 7px;margin-left:7px;vertical-align:2px}
@@ -219,6 +231,7 @@ footer i{width:3px;height:3px;border-radius:50%;background:var(--t3)}
 <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M10 9.5h5M10 14.5h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19.5 5.3 16A8 8 0 1 1 8 18.7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 11h.01M12 11h.01M15 11h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
@@ -273,6 +286,7 @@ function comOrigem(url, card){
 var cards = [];
 cards.push({cls:'vip', id:'grupo_vip', href:L.VIP_LINK || '', ic:'i-crown', pill: L.VIP_LINK ? 'Vagas limitadas' : 'Abre em breve', t:'Grupo VIP do Assunção', s:'Bastidores, novidades e condições exclusivas.', ev:'Contact'});
 if (L.AULA_LINK) cards.push({cls:'aula', id:'aula_experimental', href:comOrigem(L.AULA_LINK, 'aula_experimental'), ic:'i-ticket', t:'Ganhe sua aula experimental', s:'4 perguntas e sua primeira aula é grátis.', ev:'ViewContent', self:true});
+if (L.LOJA_LINK) cards.push({cls:'loja', id:'loja_pz', href:L.LOJA_LINK + (L.LOJA_LINK.indexOf('?') < 0 ? '?' : '&') + 'utm_source=ma20fitness&utm_medium=link_na_bio&utm_content=bio_' + bioDe, ic:'i-bag', pill:'Loja oficial', t:'Vista o estilo PZ', s:'A marca do Marcos Assunção.', ev:'ViewContent'});
 if (L.WHATSAPP) cards.push({id:'whatsapp_recepcao', href:'https://wa.me/' + L.WHATSAPP + '?text=' + encodeURIComponent(L.WHATSAPP_MSG), ic:'i-chat', t:'Fale com a recepção', s:'Tire suas dúvidas pelo WhatsApp.', ev:'Contact'});
 if (L.MAPS_LINK) cards.push({id:'como_chegar', href:L.MAPS_LINK, ic:'i-pin', t:'Como chegar', s:'Rota até a MA20, em Caieiras.', ev:'FindLocation'});
 if (L.APP_EM_BREVE) cards.push({cls:'soon', id:'app_em_breve', href:L.VIP_LINK || '', ic:'i-phone', t:'App MA20', tag:'Em breve', s:'Quem está no Grupo VIP sabe primeiro.'});
