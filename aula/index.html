@@ -22,6 +22,9 @@ window.MA20 = {
   // Link de convite do Grupo VIP do Assunção (WhatsApp)
   VIP_LINK: "https://chat.whatsapp.com/GoVIOoqF2Zk30I7geyws4Z",
   // URL do Apps Script (planilha de leads). Deixe "" para não enviar.
+  // CRM (Supabase): onde ficam guardados todos os leads do quiz
+  SUPABASE_URL: "https://bjsoxzyssgakonjjpojh.supabase.co",
+  SUPABASE_KEY: "sb_publishable_BjxlQ1GUZ1KtRPHkzVjrpQ_WmVtctbM",
   SHEETS_URL: "",
   // ID do Pixel da Meta. Deixe "" para desativar.
   PIXEL_ID: "",
@@ -748,6 +751,7 @@ function finishQuiz(){
   $('#fErr').textContent = ''; $('#fEmail').classList.remove('err');
   var score = nota();
   lead = {
+    id: uuid(),
     data: new Date().toLocaleString('pt-BR'),
     nome: $('#fNome').value.trim(),
     whatsapp: zap.value,
@@ -756,9 +760,11 @@ function finishQuiz(){
     distancia: A.distancia, bairro: $('#fBairro').value.trim(),
     nota: score, status: score >= C.NOTA_MINIMA ? 'Qualificado' : 'Nutrir',
     aula_dia: '', aula_hora: '',
-    utm_source: origem.utm_source || '', utm_campaign: origem.utm_campaign || '', utm_content: origem.utm_content || ''
+    utm_source: origem.utm_source || '', utm_campaign: origem.utm_campaign || '', utm_content: origem.utm_content || '', utm_medium: origem.utm_medium || '',
+    bio: /^bio_/.test(origem.utm_source || '') ? origem.utm_source.slice(4) : ''
   };
   send(lead);
+  crm('criar_lead', {p: lead});
   track('Lead', {content_name:'Quiz aula experimental', value: score, status: lead.status});
   if (score >= C.NOTA_MINIMA) { buildDays(); show('ok'); animateScore(score); }
   else show('later');
@@ -818,6 +824,7 @@ function buildTimes(list){
 function confirmAula(){
   lead.aula_dia = sel.dia; lead.aula_hora = sel.hora; lead.status = 'Aula agendada';
   send(lead);
+  crm('agendar_aula', {p_id: lead.id, p_dia: sel.dia, p_hora: sel.hora});
   track('Schedule', {content_name:'Aula experimental'});
   var msg = 'Olá! Liberei minha aula experimental pelo site da MA20.\n\n' +
     'Nome: ' + lead.nome + '\nDia: ' + sel.dia + ' às ' + sel.hora + '\nObjetivo: ' + lead.objetivo + '\nPrefiro treinar: ' + lead.periodo + '\n\nPodem confirmar?';
@@ -829,7 +836,25 @@ function confirmAula(){
   show('done');
 }
 
-/* ---------- envio para a planilha ---------- */
+/* ---------- CRM (Supabase) ---------- */
+function uuid(){
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c){ var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+}
+var fila = Promise.resolve();
+function crm(fn, body){
+  if (!C.SUPABASE_URL || !C.SUPABASE_KEY) return;
+  /* em fila: o agendamento só sai depois que o lead foi criado */
+  fila = fila.then(function(){
+    return fetch(C.SUPABASE_URL + '/rest/v1/rpc/' + fn, {
+      method:'POST', keepalive:true,
+      headers:{'Content-Type':'application/json', 'apikey':C.SUPABASE_KEY},
+      body: JSON.stringify(body)
+    }).catch(function(){});
+  });
+}
+
+/* ---------- envio para a planilha (opcional) ---------- */
 function send(data){
   if (!C.SHEETS_URL) return;
   try {
