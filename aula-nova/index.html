@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MA20 Fitness · Sua aula experimental</title>
+<meta name="description" content="Responda 4 perguntas rápidas e libere sua aula experimental na MA20 Fitness, em Caieiras.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MA20 Fitness">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://ma20fitness.site/aula/">
+<meta property="og:title" content="Sua primeira aula é por nossa conta · MA20 Fitness">
+<meta property="og:description" content="Responda 4 perguntas e libere sua aula experimental na MA20, em Caieiras.">
+<meta property="og:image" content="https://ma20fitness.site/img/og-ma20.jpg?v=2">
+<meta property="og:image:secure_url" content="https://ma20fitness.site/img/og-ma20.jpg?v=2">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MA20 Fitness · Aqui ninguém treina sozinho · Caieiras, SP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sua primeira aula é por nossa conta · MA20 Fitness">
+<meta name="twitter:description" content="Responda 4 perguntas e libere sua aula experimental na MA20, em Caieiras.">
+<meta name="twitter:image" content="https://ma20fitness.site/img/og-ma20.jpg?v=2">
+<link rel="canonical" href="https://ma20fitness.site/aula/">
+<link rel="icon" href="/img/logo-ma20.png">
+<link rel="apple-touch-icon" href="/img/icon-ma20.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO · preencha antes de publicar
+   ===================================================================== */
+window.MA20 = {
+  // WhatsApp da recepção, só números, com DDI e DDD (ex.: 5511999998888)
+  WHATSAPP: "5511937729286",
+  // Link de convite do Grupo VIP do Assunção (WhatsApp)
+  VIP_LINK: "https://chat.whatsapp.com/GoVIOoqF2Zk30I7geyws4Z",
+  // URL do Apps Script (planilha de leads). Deixe "" para não enviar.
+  // CRM (Supabase): onde ficam guardados todos os leads do quiz
+  SUPABASE_URL: "https://bjsoxzyssgakonjjpojh.supabase.co",
+  SUPABASE_KEY: "sb_publishable_BjxlQ1GUZ1KtRPHkzVjrpQ_WmVtctbM",
+  SHEETS_URL: "",
+  // ID do Pixel da Meta. Deixe "" para desativar.
+  PIXEL_ID: "",
+  // Endereço e horário de funcionamento exibidos no site
+  ENDERECO: "",          // ex.: "Rua X, 123 · Centro · Caieiras/SP" (vazio = só "Caieiras · SP")
+  MAPS_LINK: "https://maps.google.com/?q=MA20+Fitness+Caieiras",
+  FUNCIONAMENTO: "",     // ex.: "Seg a sex 6h às 22h · Sáb 8h às 14h" (vazio = não aparece)
+  INSTAGRAM: "https://instagram.com/academiama20fitness",
+
+
+  // Horários da aula experimental por dia da semana (0 = domingo ... 6 = sábado)
+  HORARIOS: {
+    1: ["07:00", "12:00", "19:00"],
+    2: ["07:00", "12:00", "19:00"],
+    3: ["07:00", "12:00", "19:00"],
+    4: ["07:00", "12:00", "19:00"],
+    5: ["07:00", "12:00", "18:00"],
+    6: ["09:00", "11:00"]
+  },
+  DIAS_A_FRENTE: 7,      // quantos dias aparecem para escolher
+  NOTA_MINIMA: 60        // nota para liberar a aula na hora
+};
+</script>
+
+<style>
+:root{
+  --ink:#0A0A0A;--ink2:#141414;--ink3:#1E1E1E;--line:#262626;--line2:#353535;
+  --or:#FF7101;--or2:#FF8C00;--amb:#F2A31F;--ord:#D85A00;--orl:#FF9A3C;
+  --w2:#A3A3A3;--w3:#6B6B6B;--r:22px;
+  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --padx:max(20px,env(safe-area-inset-left,0px));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--ink);overflow-x:clip;scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--ink);color:#fff;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--padx)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--or2)}
+.eyebrow::before{content:"";width:20px;height:1.5px;background:currentColor}
+
+/* navegação */
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;padding:calc(12px + env(safe-area-inset-top,0px)) 0 12px;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(10,10,10,.75);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-color:rgba(255,255,255,.06)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center}
+.nav .brand img{height:30px;width:auto}
+.nav .mini{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#111;border:0;border-radius:999px;padding:9px 15px;font-size:13px;font-weight:700;cursor:pointer;transition:background .25s,color .25s}
+.nav .mini:hover{background:var(--or);color:#140800}
+@media(min-width:900px){.nav .brand img{height:36px}}
+
+/* botão principal */
+.cta{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(120deg,var(--or),var(--or2));color:#140800;font-weight:700;font-size:16.5px;border:0;border-radius:999px;padding:18px 28px;cursor:pointer;box-shadow:0 18px 40px -16px rgba(255,113,1,.9);transition:transform .35s var(--ease),box-shadow .35s;isolation:isolate}
+.cta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.4s var(--ease) 2s infinite}
+@keyframes shine{0%{transform:translateX(-120%)}38%,100%{transform:translateX(120%)}}
+.cta:active{transform:scale(.97)}
+.cta svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.cta:hover svg{transform:translateX(4px)}
+
+/* topo */
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:calc(104px + env(safe-area-inset-top,0px)) 0 56px}
+.hero .glow{position:absolute;z-index:-1;left:50%;top:-220px;width:760px;height:620px;margin-left:-380px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,113,1,.36),transparent);filter:blur(30px);animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.75;transform:scale(1.06)}}
+.hero .in{display:grid;gap:44px;align-items:center}
+.hero .tx{text-align:center}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border:1px solid var(--line2);background:rgba(255,255,255,.04);border-radius:999px;font-size:12.5px;font-weight:600;color:#e8e8e8}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--or);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,113,1,.7)}100%{box-shadow:0 0 0 9px rgba(255,113,1,0)}}
+.hero h1{font-weight:300;font-size:clamp(38px,10.5vw,68px);line-height:1;letter-spacing:-.05em;margin-top:22px;text-wrap:balance}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .ln>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.hero h1 .ln:nth-child(2)>span{transition-delay:.12s}
+.hero h1 b{font-weight:800}
+.hero h1 b i{font-style:normal;color:var(--or)}
+.ready .hero h1 .ln>span{transform:none}
+.hero p.sub{color:var(--w2);font-size:16px;margin:18px auto 0;max-width:34ch;text-wrap:balance}
+.hero .acts{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:28px}
+.hero .meta{display:flex;gap:16px;font-size:12.5px;color:var(--w2)}
+.hero .meta span{display:flex;align-items:center;gap:6px}
+.hero .meta svg{width:14px;height:14px;color:var(--or2)}
+.fx{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.ready .fx{opacity:1;transform:none}
+@media(min-width:900px){
+  .hero{padding:150px 0 110px;min-height:100svh;display:flex;align-items:center}
+  .hero .glow{left:30%;width:1000px;height:760px;margin-left:-500px}
+  .hero .in{grid-template-columns:1.1fr .9fr;gap:64px}
+  .hero .tx{text-align:left}
+  .hero p.sub{margin-left:0;font-size:18px;max-width:38ch}
+  .hero .acts{flex-direction:row;gap:22px}
+}
+
+/* cartão demonstrativo do quiz */
+.demo{position:relative;perspective:1200px;max-width:400px;width:100%;margin:0 auto}
+.demo .halo{position:absolute;inset:-20%;background:radial-gradient(closest-side,rgba(255,113,1,.25),transparent);filter:blur(10px);z-index:-1}
+.dcard{position:relative;border-radius:26px;padding:20px;background:linear-gradient(180deg,#1c1c1c,#121212);border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06);transform:rotateX(8deg) rotateY(-10deg);animation:hover 7s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes hover{50%{transform:rotateX(4deg) rotateY(-4deg) translateY(-8px)}}
+.dtop{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--w2)}
+.dtop img{height:18px;width:auto}
+.dbar{height:4px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:12px;overflow:hidden}
+.dbar i{display:block;height:100%;width:25%;border-radius:4px;background:linear-gradient(90deg,var(--ord),var(--or),var(--amb));box-shadow:0 0 14px rgba(255,113,1,.7);transition:width .8s var(--ease)}
+.dq{font-size:19px;font-weight:700;letter-spacing:-.02em;margin-top:18px}
+.dopts{display:grid;gap:8px;margin-top:14px}
+.dopt{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);font-size:13.5px;font-weight:600;transition:border-color .35s,background .35s}
+.dopt .di{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(255,113,1,.12);color:var(--or2);transition:background .35s,color .35s}
+.dopt .di svg{width:17px;height:17px}
+.dopt .dk{margin-left:auto;width:18px;height:18px;border-radius:50%;border:1.5px solid #444;transition:background .35s,border-color .35s}
+.dopt.on{border-color:var(--or);background:rgba(255,113,1,.1)}
+.dopt.on .di{background:var(--or);color:#140800}
+.dopt.on .dk{background:var(--or);border-color:var(--or);box-shadow:inset 0 0 0 3px #1b1209}
+.dbadge{position:absolute;right:-12px;bottom:-16px;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:16px;background:#fff;color:#111;font-size:12.5px;font-weight:700;box-shadow:0 18px 40px -14px rgba(0,0,0,.7);transform:translateZ(40px) scale(.9);opacity:0;transition:opacity .5s,transform .6s var(--spring)}
+.dbadge.on{opacity:1;transform:translateZ(40px) scale(1)}
+.dbadge span{width:22px;height:22px;border-radius:50%;background:var(--or);display:grid;place-items:center;color:#140800}
+.dbadge svg{width:13px;height:13px}
+@media(max-width:899px){.demo{max-width:340px}.dcard{transform:rotateX(6deg)}@keyframes hover{50%{transform:rotateX(3deg) translateY(-6px)}}}
+
+/* faixa */
+.mq{background:linear-gradient(90deg,var(--or),var(--or2));color:#140800;overflow:hidden;padding:14px 0}
+.mq .tr{display:flex;width:max-content;animation:mq 34s linear infinite}
+.mq span{font-weight:900;font-size:clamp(18px,2.6vw,26px);letter-spacing:-.02em;text-transform:uppercase;padding:0 20px;display:flex;align-items:center;gap:40px;white-space:nowrap}
+.mq span.o{color:transparent;-webkit-text-stroke:1.3px #140800}
+.mq span::after{content:"";width:8px;height:8px;border-radius:50%;background:#140800}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* seções */
+section.s{padding:84px 0;position:relative}
+.s h2{font-weight:300;font-size:clamp(30px,6vw,52px);letter-spacing:-.045em;line-height:1.04;margin-top:14px;max-width:17ch;text-wrap:balance}
+.s h2 b{font-weight:800}
+.s .lead{color:var(--w2);font-size:16px;margin-top:14px;max-width:44ch}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media(min-width:900px){section.s{padding:120px 0}}
+
+/* como funciona */
+.steps{display:grid;gap:12px;margin-top:40px;position:relative}
+.step{position:relative;padding:24px;border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);overflow:hidden}
+.step .n{font-weight:200;font-size:56px;letter-spacing:-.06em;line-height:.9;background:linear-gradient(180deg,var(--amb),var(--or));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-size:18px;font-weight:700;margin-top:18px;letter-spacing:-.015em}
+.step p{color:var(--w2);font-size:14.5px;margin-top:6px}
+.step .bar{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--or),var(--amb));transition:width 1.2s var(--ease) calc(var(--d,0s) + .3s)}
+.step.in .bar{width:100%}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}.step{padding:30px}}
+
+/* bento */
+.bento{display:grid;gap:12px;margin-top:40px}
+.tile{--mx:50%;--my:50%;position:relative;padding:24px;border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);overflow:hidden;isolation:isolate;transition:border-color .3s}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(255,140,0,.14),transparent 60%)}
+.tile:hover{border-color:var(--line2)}.tile:hover::before{opacity:1}
+.tile .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,113,1,.1);border:1px solid rgba(255,113,1,.18);color:var(--or2)}
+.tile .ic svg{width:22px;height:22px}
+.tile h3{font-size:17px;font-weight:700;margin-top:16px;letter-spacing:-.01em}
+.tile p{color:var(--w2);font-size:14.5px;margin-top:5px}
+.tile.hero-t{padding:30px 26px;background:radial-gradient(120% 90% at 100% 0%,rgba(255,113,1,.22),transparent 55%),linear-gradient(160deg,#181818,#0e0e0e);display:flex;flex-direction:column;justify-content:space-between;min-height:260px}
+.tile.hero-t img{width:150px}
+.tile.hero-t .q{font-size:30px;font-weight:300;letter-spacing:-.04em;line-height:1.08;margin-top:28px}
+.tile.hero-t .q b{font-weight:800;display:block}.tile.hero-t .q i{font-style:normal;color:var(--or)}
+.tile.hero-t small{display:block;color:var(--w2);font-size:13.5px;margin-top:12px}
+@media(min-width:700px){.bento{grid-template-columns:1fr 1fr}.tile.hero-t{grid-column:1/-1}}
+@media(min-width:900px){.bento{grid-template-columns:1.25fr 1fr 1fr;grid-auto-rows:auto;gap:16px;margin-top:56px}.tile.hero-t{grid-column:1;grid-row:1/3;min-height:100%}.tile.hero-t .q{font-size:40px}.tile.hero-t img{width:190px}}
+
+/* onde estamos */
+.place{display:grid;gap:12px;margin-top:36px}
+.pc{padding:24px;border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line)}
+.pc small{display:block;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--or2)}
+.pc b{display:block;font-size:18px;margin-top:10px;font-weight:700;letter-spacing:-.01em}
+.pc a.more{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(--orl);font-weight:600;font-size:14.5px}
+.pc a.more svg{width:15px;height:15px;transition:transform .3s var(--ease)}
+.pc a.more:hover svg{transform:translateX(4px)}
+@media(min-width:900px){.place{grid-template-columns:repeat(2,1fr);gap:16px;margin-top:48px}}
+
+/* final */
+.final{text-align:center;overflow:hidden;isolation:isolate}
+.final .glow{position:absolute;z-index:-1;left:50%;bottom:-260px;width:900px;height:520px;margin-left:-450px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,113,1,.32),transparent);filter:blur(20px)}
+.final .mark{width:170px;margin:0 auto 26px;opacity:.95}
+.final h2{margin:14px auto 0}
+.final .eyebrow{justify-content:center}
+.final .lead{margin:14px auto 0}
+.final .cta{margin-top:30px}
+footer{border-top:1px solid var(--line);padding:26px 0 calc(96px + env(safe-area-inset-bottom,0px));color:var(--w3);font-size:12.5px}
+footer .wrap{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+footer img{height:18px;width:auto;opacity:.8}
+footer a{color:var(--w2);text-decoration:underline;text-underline-offset:3px}
+@media(min-width:900px){footer{padding-bottom:28px}footer .wrap{flex-direction:row;justify-content:space-between;text-align:left}}
+.sticky{position:fixed;left:var(--padx);right:var(--padx);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;transform:translateY(150%);transition:transform .6s var(--ease)}
+.sticky .cta{width:100%}
+.sticky.on{transform:none}
+@media(min-width:900px){.sticky{display:none}}
+
+/* ---------- quiz ---------- */
+.qz{position:fixed;inset:0;z-index:50;background:var(--ink);color:#fff;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:scale(1.02);transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s .45s}
+.qz.open{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.qz::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70vmax 40vmax at 100% -10%,rgba(255,113,1,.18),transparent 60%)}
+.qtop{position:relative;padding:calc(16px + env(safe-area-inset-top,0px)) 22px 0;max-width:620px;width:100%;margin:0 auto}
+.qbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.qbar button{background:none;border:0;color:var(--w2);cursor:pointer;display:flex;align-items:center;gap:6px;font-size:14px;padding:8px 0;transition:color .2s}
+.qbar button:hover{color:#fff}
+.qbar button svg{width:18px;height:18px}
+.qbar .count{font-size:13px;color:var(--w2);font-variant-numeric:tabular-nums}
+.prog{height:4px;border-radius:4px;background:var(--ink3);margin-top:12px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ord),var(--or),var(--orl));border-radius:4px;transition:width .7s var(--ease);box-shadow:0 0 16px rgba(255,113,1,.7)}
+.qbody{position:relative;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.qin{max-width:620px;margin:0 auto;padding:30px 22px 150px}
+.qstep{display:none}
+.qstep.on{display:block;animation:inF .55s var(--ease)}
+.qz.bwd .qstep.on{animation-name:inB}
+@keyframes inF{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes inB{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.qstep h2{font-size:clamp(28px,6.4vw,40px);font-weight:700;letter-spacing:-.035em;line-height:1.08}
+.qstep .hint{color:var(--w2);margin-top:10px;font-size:15px}
+.qstep.on .st{animation:up .6s var(--ease) both;animation-delay:calc(.08s + var(--i,0) * .06s)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.opts{display:grid;gap:10px;margin-top:24px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--ink2);border:1.5px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;transition:border-color .25s,background .25s,transform .25s var(--ease)}
+.opt:hover{border-color:#4a3e34;transform:translateX(3px)}
+.opt:active{transform:scale(.985)}
+.opt .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:rgba(255,113,1,.14);color:var(--or);flex:none;transition:background .25s,color .25s}
+.opt .ic svg{width:22px;height:22px}
+.opt b{display:block;font-weight:600;font-size:16px}
+.opt small{display:block;color:var(--w2);font-size:13px;margin-top:2px}
+.opt .ck{margin-left:auto;width:24px;height:24px;border-radius:50%;border:1.5px solid #4a3e34;flex:none;position:relative;transition:background .25s,border-color .25s}
+.opt[aria-pressed=true]{border-color:var(--or);background:rgba(255,113,1,.10)}
+.opt[aria-pressed=true] .ic{background:var(--or);color:#140A04}
+.opt[aria-pressed=true] .ck{background:var(--or);border-color:var(--or);animation:pop .4s var(--ease)}
+.opt[aria-pressed=true] .ck::after{content:"";position:absolute;left:8px;top:4px;width:5px;height:10px;border:solid #140A04;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.lbl{font-size:14px;color:var(--w2);margin-top:26px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--ink2);border:1.5px solid var(--line);border-radius:999px;padding:11px 18px;cursor:pointer;font-weight:500;font-size:15px;transition:background .25s,border-color .25s,color .25s,transform .25s var(--ease)}
+.chip:hover{border-color:#4a3e34}
+.chip:active{transform:scale(.95)}
+.chip[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#140A04;font-weight:700;animation:pop .4s var(--ease)}
+.field{display:block;margin-top:14px}
+.field span{display:block;font-size:13px;color:var(--w2);margin-bottom:6px}
+.field input{width:100%;background:var(--ink2);border:1.5px solid var(--line);border-radius:14px;padding:16px;font-size:16px;color:#fff;outline:none;transition:border-color .25s,background .25s}
+.field input:focus{border-color:var(--or);background:#1c1815}
+.field input.err{border-color:#E5533D}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:13px;color:var(--w2);cursor:pointer}
+.consent input{position:absolute;opacity:0;pointer-events:none}
+.consent .box{width:22px;height:22px;border-radius:7px;border:1.5px solid #4a3e34;flex:none;position:relative;margin-top:1px;transition:background .25s,border-color .25s}
+.consent input:checked + .box{background:var(--or);border-color:var(--or);animation:pop .4s var(--ease)}
+.consent input:checked + .box::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #140A04;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.consent input:focus-visible + .box{outline:2px solid var(--or);outline-offset:3px}
+.err-msg{color:#FF8C7A;font-size:13px;margin-top:10px;min-height:18px}
+.qfoot{position:fixed;left:0;right:0;bottom:0;padding:14px 22px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(14,12,11,0),var(--ink) 30%);z-index:2}
+.qfoot .in{max-width:620px;margin:0 auto}
+.qfoot .cta{width:100%;margin:0}
+.qfoot .cta[disabled]{opacity:.35;cursor:not-allowed;box-shadow:none;transform:none}
+.qfoot .cta[disabled]::after{animation:none}
+
+/* resultado */
+.ring{position:relative;width:160px;height:160px;margin:6px auto 0}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-items:center;font-size:48px;font-weight:200;letter-spacing:-.05em}
+.ring .v small{position:absolute;bottom:36px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--w2);font-weight:500}
+.ring canvas{position:absolute;left:50%;top:50%;width:420px;height:420px;transform:translate(-50%,-50%);pointer-events:none}
+.ring::before{content:"";position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(circle,rgba(255,113,1,.28),transparent 65%);opacity:0;transition:opacity 1s}
+.ring.lit::before{opacity:1}
+.res h2{text-align:center;margin-top:18px}
+.res .hint{text-align:center}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-top:10px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:66px;background:var(--ink2);border:1.5px solid var(--line);border-radius:16px;padding:11px 0;text-align:center;cursor:pointer;transition:background .25s,border-color .25s,transform .25s var(--ease)}
+.day:active{transform:scale(.95)}
+.day small{display:block;font-size:11px;color:var(--w2);text-transform:uppercase;letter-spacing:.1em}
+.day b{display:block;font-size:21px;font-weight:700;margin-top:2px}
+.day[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#140A04}
+.day[aria-pressed=true] small{color:#140A04}
+.vip{margin-top:26px;border:1px solid var(--line);background:linear-gradient(160deg,#1d1814,var(--ink2));border-radius:var(--r);padding:22px;position:relative;overflow:hidden}
+.vip::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(255,113,1,.3),transparent 70%)}
+.vip small{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--orl);font-weight:600}
+.vip b{display:block;font-size:18px;margin-top:6px}
+.vip p{color:var(--w2);font-size:14px;margin-top:4px}
+.btn2{display:inline-flex;align-items:center;justify-content:center;width:100%;margin-top:14px;border:1.5px solid var(--or);color:#fff;background:transparent;border-radius:999px;padding:14px 20px;font-weight:600;text-decoration:none;cursor:pointer;transition:background .25s,color .25s;position:relative;z-index:1}
+.btn2:hover{background:var(--or);color:#140A04}
+.ok{width:92px;height:92px;border-radius:50%;background:var(--or);display:grid;place-items:center;margin:10px auto 0;box-shadow:0 0 0 10px rgba(255,113,1,.15),0 0 0 22px rgba(255,113,1,.06);animation:pop .7s var(--ease)}
+.ok svg{width:40px;height:40px;color:#140A04}
+.ok svg path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .6s var(--ease) .25s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sum{margin-top:22px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-top:1px solid var(--line);font-size:15px}
+.sum div:first-child{border-top:0}
+.sum span{color:var(--w2)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .fx,.rv,.hero h1 .ln>span{opacity:1 !important;transform:none !important}
+  .portrait{clip-path:none !important}
+  .hero .media img.on{transform:none}
+  .ok svg path{stroke-dashoffset:0}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .fx,.rv,.hero h1 .ln>span{opacity:1 !important;transform:none !important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5.5 5.5 5.5 10.2a5.5 5.5 0 0 1-11 0c0-2.2 1.1-3.5 2.3-4.6.4 1.2 1 1.8 2.2 2 0-3.2-1-5 1-7.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-dumb" viewBox="0 0 24 24"><path d="M6.5 7.5v9M3.5 10v4M17.5 7.5v9M20.5 10v4M6.5 12h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.3C19.5 15.4 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="i-build" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.3c1.9.6 3.1 2.2 3.5 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 3 7.7 7 9.5 4-1.8 7-5.2 7-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19.5 5.3 16A8 8 0 1 1 8 18.7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="nav" id="nav"><div class="wrap"><a class="brand" href="/" aria-label="MA20 Fitness"><img src="/img/logo-ma20.webp" alt="MA20 Fitness" width="646" height="370"></a><button class="mini" data-open>Liberar aula</button></div></header>
+
+<section class="hero" id="topo">
+  <div class="glow"></div><div class="grain"></div>
+  <div class="wrap in">
+    <div class="tx">
+      <span class="tag fx" style="--d:.05s"><i></i>Aula experimental · Caieiras</span>
+      <h1><span class="ln"><span>Sua primeira aula</span></span><span class="ln"><span><b>é por nossa conta<i>.</i></b></span></span></h1>
+      <p class="sub fx" style="--d:.45s">Responda 4 perguntas, descubra o treino ideal para você e escolha seu horário.</p>
+      <div class="acts fx" style="--d:.6s">
+        <button class="cta" data-open>Liberar minha aula <svg><use href="#i-arrow"/></svg></button>
+        <div class="meta"><span><svg><use href="#i-clock"/></svg>Menos de 1 minuto</span><span><svg><use href="#i-shield"/></svg>Sem compromisso</span></div>
+      </div>
+    </div>
+    <div class="demo fx" style="--d:.75s" aria-hidden="true">
+      <div class="halo"></div>
+      <div class="dcard">
+        <div class="dtop"><img src="/img/logo-ma20.webp" alt=""><span id="dCount">1 de 4</span></div>
+        <div class="dbar"><i id="dBar"></i></div>
+        <p class="dq">Qual é o seu objetivo?</p>
+        <div class="dopts" id="dOpts">
+          <div class="dopt"><span class="di"><svg><use href="#i-flame"/></svg></span>Emagrecer<span class="dk"></span></div>
+          <div class="dopt"><span class="di"><svg><use href="#i-dumb"/></svg></span>Ganhar massa<span class="dk"></span></div>
+          <div class="dopt"><span class="di"><svg><use href="#i-bolt"/></svg></span>Condicionamento<span class="dk"></span></div>
+          <div class="dopt"><span class="di"><svg><use href="#i-heart"/></svg></span>Saúde e bem-estar<span class="dk"></span></div>
+        </div>
+        <div class="dbadge" id="dBadge"><span><svg><use href="#i-check"/></svg></span>Aula liberada</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="tr" id="mq"></div></div>
+
+<section class="s">
+  <div class="wrap">
+    <p class="eyebrow rv">Como funciona</p>
+    <h2 class="rv" style="--d:.08s">Da primeira resposta <b>ao primeiro treino.</b></h2>
+    <div class="steps">
+      <div class="step rv" style="--d:.1s"><div class="n">01</div><h3>Responda o quiz</h3><p>Seu objetivo, sua rotina e onde você está. Menos de um minuto.</p><i class="bar"></i></div>
+      <div class="step rv" style="--d:.2s"><div class="n">02</div><h3>Escolha o horário</h3><p>Com a aula liberada, você escolhe o dia e a hora que cabem na sua semana.</p><i class="bar"></i></div>
+      <div class="step rv" style="--d:.3s"><div class="n">03</div><h3>Venha treinar</h3><p>A equipe da MA20 te recebe com um treino pensado para o seu objetivo.</p><i class="bar"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow rv">Por que a MA20</p>
+    <h2 class="rv" style="--d:.08s">Feita para você <b>não desistir.</b></h2>
+    <div class="bento">
+      <div class="tile hero-t rv" style="--d:.1s"><img src="/img/logo-ma20.webp" alt="MA20 Fitness"><div><p class="q">Aqui ninguém <b>treina sozinho<i>.</i></b></p><small>A academia do Marcos Assunção, em Caieiras.</small></div></div>
+      <div class="tile rv" style="--d:.16s"><span class="ic"><svg><use href="#i-eye"/></svg></span><h3>Treino acompanhado</h3><p>Equipe presente no salão em cada etapa.</p></div>
+      <div class="tile rv" style="--d:.22s"><span class="ic"><svg><use href="#i-build"/></svg></span><h3>Estrutura completa</h3><p>Equipamentos para todos os objetivos.</p></div>
+      <div class="tile rv" style="--d:.28s"><span class="ic"><svg><use href="#i-users"/></svg></span><h3>Comunidade de verdade</h3><p>Alunos que se conhecem pelo nome.</p></div>
+      <div class="tile rv" style="--d:.34s"><span class="ic"><svg><use href="#i-pin"/></svg></span><h3>Perto de você</h3><p>No coração de Caieiras.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow rv">Onde estamos</p>
+    <h2 class="rv" style="--d:.08s">Mais perto <b>do que você imagina.</b></h2>
+    <div class="place">
+      <div class="pc rv" style="--d:.1s"><small>Endereço</small><b id="addr">MA20 Fitness · Caieiras, SP</b><a class="more" id="mapLink" href="#" target="_blank" rel="noopener">Abrir no mapa <svg><use href="#i-arrow"/></svg></a></div>
+      <div class="pc rv" style="--d:.18s" id="hoursCard"><small id="hoursLbl">Funcionamento</small><b id="hours"></b><a class="more" id="zapLink" href="#" target="_blank" rel="noopener">Falar com a recepção <svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s final">
+  <div class="glow"></div>
+  <div class="wrap">
+    <img class="mark rv" src="/img/logo-ma20.webp" alt="MA20 Fitness">
+    <p class="eyebrow rv" style="--d:.06s">Sua vez</p>
+    <h2 class="rv" style="--d:.12s">Seu primeiro treino <b>começa agora.</b></h2>
+    <p class="lead rv" style="--d:.18s">Libere sua aula experimental e venha conhecer a MA20.</p>
+    <div class="rv" style="--d:.24s"><button class="cta" data-open>Liberar minha aula <svg><use href="#i-arrow"/></svg></button></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><img src="/img/logo-ma20.webp" alt="MA20 Fitness"><span>Seus dados são usados só para o contato da MA20, conforme a LGPD.</span><a href="/">Todos os links da MA20</a></div></footer>
+
+<div class="sticky" id="sticky"><button class="cta" data-open>Liberar minha aula <svg><use href="#i-arrow"/></svg></button></div>
+
+<!-- ===================== QUIZ ===================== -->
+<div class="qz" id="qz" role="dialog" aria-modal="true" aria-label="Quiz da aula experimental">
+  <div class="qtop">
+    <div class="qbar"><button type="button" id="qBack"><svg><use href="#i-back"/></svg><span>Voltar</span></button><span class="count" id="qCount">1 de 4</span></div>
+    <div class="prog"><i id="qProg"></i></div>
+  </div>
+  <div class="qbody" id="qBody"><div class="qin">
+
+    <div class="qstep" data-step="1">
+      <h2 class="st">Qual é o seu objetivo?</h2>
+      <p class="hint st" style="--i:1">Escolha o que mais combina com você agora.</p>
+      <div class="opts" data-group="objetivo">
+        <button type="button" class="opt st" style="--i:2" data-v="Emagrecer" aria-pressed="false"><span class="ic"><svg><use href="#i-flame"/></svg></span><span><b>Emagrecer</b><small>Perder gordura e ganhar disposição</small></span><span class="ck"></span></button>
+        <button type="button" class="opt st" style="--i:3" data-v="Ganhar massa" aria-pressed="false"><span class="ic"><svg><use href="#i-dumb"/></svg></span><span><b>Ganhar massa</b><small>Força e definição</small></span><span class="ck"></span></button>
+        <button type="button" class="opt st" style="--i:4" data-v="Condicionamento" aria-pressed="false"><span class="ic"><svg><use href="#i-bolt"/></svg></span><span><b>Condicionamento</b><small>Fôlego e performance</small></span><span class="ck"></span></button>
+        <button type="button" class="opt st" style="--i:5" data-v="Saúde e bem-estar" aria-pressed="false"><span class="ic"><svg><use href="#i-heart"/></svg></span><span><b>Saúde e bem-estar</b><small>Cuidar do corpo e da cabeça</small></span><span class="ck"></span></button>
+      </div>
+    </div>
+
+    <div class="qstep" data-step="2">
+      <h2 class="st">Como é a sua rotina?</h2>
+      <p class="hint st" style="--i:1">Assim a gente sugere o melhor horário para você.</p>
+      <p class="lbl st" style="--i:2">Quando você prefere treinar?</p>
+      <div class="chips st" style="--i:2" data-group="periodo"><button type="button" class="chip" data-v="Manhã" aria-pressed="false">Manhã</button><button type="button" class="chip" data-v="Tarde" aria-pressed="false">Tarde</button><button type="button" class="chip" data-v="Noite" aria-pressed="false">Noite</button></div>
+      <p class="lbl st" style="--i:3">Quantos dias por semana?</p>
+      <div class="chips st" style="--i:3" data-group="dias"><button type="button" class="chip" data-v="2" aria-pressed="false">2</button><button type="button" class="chip" data-v="3" aria-pressed="false">3</button><button type="button" class="chip" data-v="4" aria-pressed="false">4</button><button type="button" class="chip" data-v="5+" aria-pressed="false">5 ou mais</button></div>
+      <p class="lbl st" style="--i:4">Quando você quer começar?</p>
+      <div class="chips st" style="--i:4" data-group="inicio"><button type="button" class="chip" data-v="Esta semana" aria-pressed="false">Esta semana</button><button type="button" class="chip" data-v="Este mês" aria-pressed="false">Este mês</button><button type="button" class="chip" data-v="Só pesquisando" aria-pressed="false">Só pesquisando</button></div>
+      <p class="lbl st" style="--i:5">Você já treinou em academia?</p>
+      <div class="chips st" style="--i:5" data-group="experiencia"><button type="button" class="chip" data-v="Sim" aria-pressed="false">Sim</button><button type="button" class="chip" data-v="Nunca" aria-pressed="false">Nunca</button></div>
+    </div>
+
+    <div class="qstep" data-step="3">
+      <h2 class="st">Onde você mora ou trabalha?</h2>
+      <p class="hint st" style="--i:1">Para saber se a MA20 cabe no seu caminho.</p>
+      <div class="opts" data-group="distancia">
+        <button type="button" class="opt st" style="--i:2" data-v="Caieiras, perto da MA20" aria-pressed="false"><span class="ic"><svg><use href="#i-pin"/></svg></span><span><b>Em Caieiras, perto da MA20</b><small>Chego em poucos minutos</small></span><span class="ck"></span></button>
+        <button type="button" class="opt st" style="--i:3" data-v="Caieiras, mais longe" aria-pressed="false"><span class="ic"><svg><use href="#i-pin"/></svg></span><span><b>Em Caieiras, mais longe</b><small>Outro bairro da cidade</small></span><span class="ck"></span></button>
+        <button type="button" class="opt st" style="--i:4" data-v="Cidade vizinha" aria-pressed="false"><span class="ic"><svg><use href="#i-pin"/></svg></span><span><b>Em uma cidade vizinha</b><small>Franco da Rocha, Cajamar, Mairiporã ou região</small></span><span class="ck"></span></button>
+        <button type="button" class="opt st" style="--i:5" data-v="Mais longe" aria-pressed="false"><span class="ic"><svg><use href="#i-pin"/></svg></span><span><b>Mais longe</b><small>Fora da região</small></span><span class="ck"></span></button>
+      </div>
+      <label class="field st" style="--i:6"><span>Seu bairro (opcional)</span><input id="fBairro" autocomplete="address-level3" placeholder="Ex.: Centro"></label>
+    </div>
+
+    <div class="qstep" data-step="4">
+      <h2 class="st">Para onde mandamos a sua aula?</h2>
+      <p class="hint st" style="--i:1">Último passo. A confirmação chega no seu WhatsApp.</p>
+      <label class="field st" style="--i:2"><span>Nome</span><input id="fNome" autocomplete="name" placeholder="Seu nome"></label>
+      <label class="field st" style="--i:3"><span>WhatsApp</span><input id="fZap" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"></label>
+      <label class="field st" style="--i:4"><span>E-mail (opcional)</span><input id="fEmail" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com"></label>
+      <label class="consent st" style="--i:5"><input type="checkbox" id="fLgpd"><span class="box"></span><span>Autorizo a MA20 Fitness a entrar em contato comigo pelo WhatsApp e por e-mail, conforme a LGPD.</span></label>
+      <p class="err-msg" id="fErr" role="alert"></p>
+    </div>
+
+    <!-- resultado: aula liberada -->
+    <div class="qstep res" data-step="ok">
+      <div class="ring" id="ring"><canvas id="burst" width="840" height="840"></canvas><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#211C18" stroke-width="5"/><circle id="ringArc" cx="40" cy="40" r="34" fill="none" stroke="#FF6A1A" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 214"/></svg><div class="v"><span id="score">0</span><small>sua nota</small></div></div>
+      <h2 class="st" style="--i:2">Aula liberada<span style="color:var(--or)">.</span></h2>
+      <p class="hint st" style="--i:3" id="okHint">Você tem o perfil ideal para a MA20. Escolha o dia da sua aula experimental:</p>
+      <p class="lbl st" style="--i:4">Dia</p>
+      <div class="days st" style="--i:4" id="days"></div>
+      <p class="lbl st" style="--i:5">Horário</p>
+      <div class="chips st" style="--i:5" id="times"><span class="hint" style="margin:0">Escolha um dia primeiro.</span></div>
+    </div>
+
+    <!-- resultado: contato recebido -->
+    <div class="qstep res" data-step="later">
+      <div class="ok"><svg><use href="#i-check"/></svg></div>
+      <h2 class="st" style="--i:2">Recebemos seu contato<span style="color:var(--or)">.</span></h2>
+      <p class="hint st" style="--i:3">A equipe da MA20 vai falar com você pelo WhatsApp para encontrar o melhor momento para a sua aula.</p>
+      <div class="vip st" style="--i:4"><small>Grupo VIP do Assunção</small><b>Fique sabendo de tudo primeiro</b><p>Bastidores, novidades e condições de lançamento que só o grupo recebe.</p><a class="btn2" data-vip href="#" target="_blank" rel="noopener">Entrar no Grupo VIP</a></div>
+    </div>
+
+    <!-- resultado: aula confirmada -->
+    <div class="qstep res" data-step="done">
+      <div class="ok"><svg><use href="#i-check"/></svg></div>
+      <h2 class="st" style="--i:2">Aula agendada<span style="color:var(--or)">.</span></h2>
+      <p class="hint st" style="--i:3">Envie a mensagem no WhatsApp para a recepção confirmar a sua aula.</p>
+      <div class="sum st" style="--i:4" id="sum"></div>
+      <a class="cta st" style="--i:5;width:100%;margin-top:18px" id="zapBtn" href="#" target="_blank" rel="noopener">Confirmar no WhatsApp</a>
+      <div class="vip st" style="--i:6"><small>Grupo VIP do Assunção</small><b>Entre antes de todo mundo</b><p>Bastidores, novidades e condições de lançamento que só o grupo recebe.</p><a class="btn2" data-vip href="#" target="_blank" rel="noopener">Entrar no Grupo VIP</a></div>
+    </div>
+
+  </div></div>
+  <div class="qfoot" id="qFoot"><div class="in"><button class="cta" id="qNext" disabled>Continuar <svg><use href="#i-arrow"/></svg></button></div></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var C = window.MA20, $ = function(s,r){return (r||document).querySelector(s)}, $$ = function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* faixa em movimento */
+var words = ['Treino acompanhado','Comunidade','Estrutura completa','Caieiras','MA20 Fitness'], html = '';
+for (var k = 0; k < 2; k++) words.forEach(function(w, i){ html += '<span' + (i % 2 ? ' class="o"' : '') + '>' + w + '</span>'; });
+$('#mq').innerHTML = html;
+
+/* textos configuráveis */
+if (C.ENDERECO) $('#addr').textContent = C.ENDERECO;
+$('#mapLink').href = C.MAPS_LINK;
+if (C.FUNCIONAMENTO) $('#hours').textContent = C.FUNCIONAMENTO;
+else { var d = String(C.WHATSAPP).replace(/^55/, ''); $('#hoursLbl').textContent = 'Atendimento'; $('#hours').textContent = 'WhatsApp (' + d.slice(0,2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4); }
+$('#zapLink').href = 'https://wa.me/' + C.WHATSAPP + '?text=' + encodeURIComponent('Olá! Vim pelo site da MA20 e quero saber mais.');
+$$('[data-vip]').forEach(function(a){ a.href = C.VIP_LINK; a.addEventListener('click', function(){ track('Contact', {content_name:'Grupo VIP'}); }); });
+
+/* entrada e revelação ao rolar */
+requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add('ready'); }); });
+var revealEls = $$('.rv');
+if ('IntersectionObserver' in window && !REDUCED) {
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.15, rootMargin:'0px 0px -6% 0px'});
+  revealEls.forEach(function(el){ io.observe(el); });
+} else revealEls.forEach(function(el){ el.classList.add('in'); });
+
+/* barra do topo e botão fixo */
+var nav = $('#nav'), sticky = $('#sticky'), ticking = false;
+function onScroll(){ var y = scrollY; nav.classList.toggle('solid', y > 30); sticky.classList.toggle('on', y > innerHeight * .75); ticking = false; }
+addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+onScroll();
+
+/* luz que segue o cursor nos cards */
+$$('.tile').forEach(function(t){ t.addEventListener('pointermove', function(e){ var r = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px'); }); });
+
+/* cartão demonstrativo: escolhe opções sozinho, em loop */
+(function(){
+  var opts = $$('.dopt'), bar = $('#dBar'), cnt = $('#dCount'), badge = $('#dBadge'), i = 0, stepN = 1;
+  if (REDUCED) { opts[0].classList.add('on'); return; }
+  function tick(){
+    opts.forEach(function(o){ o.classList.remove('on'); });
+    if (i < opts.length) { opts[i].classList.add('on'); i++; stepN = Math.min(4, stepN + (i === opts.length ? 0 : 0)); }
+    var pct = [25, 50, 75, 100][Math.min(i, 4) - 1] || 25;
+    bar.style.width = pct + '%'; cnt.textContent = Math.max(1, Math.min(i, 4)) + ' de 4';
+    if (i >= opts.length) { badge.classList.add('on'); setTimeout(function(){ badge.classList.remove('on'); i = 0; bar.style.width = '25%'; }, 2200); setTimeout(tick, 2900); return; }
+    setTimeout(tick, 1100);
+  }
+  setTimeout(tick, 1600);
+})();
+
+/* ---------- UTM / origem ---------- */
+var qs = new URLSearchParams(location.search), origem = {};
+['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ var v = qs.get(k); if (v) origem[k] = v; });
+try { if (Object.keys(origem).length) sessionStorage.setItem('ma20_utm', JSON.stringify(origem)); else origem = JSON.parse(sessionStorage.getItem('ma20_utm') || '{}'); } catch(e){}
+
+/* ---------- Pixel da Meta ---------- */
+if (C.PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', C.PIXEL_ID); fbq('track', 'PageView');
+}
+function track(ev, data){ try { if (window.fbq) fbq('track', ev, data || {}); } catch(e){} }
+
+/* ---------- estado do quiz ---------- */
+var qz = $('#qz'), next = $('#qNext'), back = $('#qBack'), prog = $('#qProg'), count = $('#qCount'), foot = $('#qFoot');
+var A = {objetivo:'', periodo:'', dias:'', inicio:'', experiencia:'', distancia:''};
+var step = 1, sel = {dia:'', hora:''}, lead = null;
+var ORDER = [1,2,3,4,'ok','later','done'];
+
+function show(s){
+  var dir = ORDER.indexOf(s) < ORDER.indexOf(step) ? 'bwd' : 'fwd';
+  qz.classList.toggle('bwd', dir === 'bwd');
+  step = s;
+  $$('.qstep').forEach(function(el){ el.classList.toggle('on', el.dataset.step == String(s)); });
+  prog.style.width = (typeof s === 'number' ? (s - 1) / 4 * 100 : 100) + '%';
+  count.textContent = typeof s === 'number' ? (s + ' de 4') : '';
+  back.style.visibility = (s === 'ok' || s === 'later' || s === 'done') ? 'hidden' : 'visible';
+  back.querySelector('span').textContent = s === 1 ? 'Fechar' : 'Voltar';
+  foot.style.display = (s === 'later' || s === 'done') ? 'none' : '';
+  next.innerHTML = (s === 4 ? 'Ver meu resultado ' : s === 'ok' ? 'Agendar minha aula ' : 'Continuar ') + '<svg><use href="#i-arrow"/></svg>';
+  $('#qBody').scrollTop = 0;
+  validate();
+}
+function open(){ step = 1; qz.classList.add('open'); document.body.style.overflow = 'hidden'; show(1); track('ViewContent', {content_name:'Quiz aula experimental'}); }
+function close(){ qz.classList.remove('open'); document.body.style.overflow = ''; }
+$$('[data-open]').forEach(function(b){ b.addEventListener('click', open); });
+back.addEventListener('click', function(){ if (step === 'ok') return; if (step === 1) close(); else show(step - 1); });
+addEventListener('keydown', function(e){ if (e.key === 'Escape' && qz.classList.contains('open')) close(); });
+/* fechar depois do resultado */
+$$('.qstep.res').forEach(function(el){ var x = document.createElement('button'); x.type = 'button'; x.className = 'btn2'; x.style.borderColor = 'var(--line)'; x.textContent = 'Voltar ao site'; x.addEventListener('click', close); el.appendChild(x); });
+
+/* seleção de opções */
+$$('[data-group]').forEach(function(g){
+  g.addEventListener('click', function(e){
+    var b = e.target.closest('[data-v]'); if (!b) return;
+    $$('[data-v]', g).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    A[g.dataset.group] = b.dataset.v;
+    validate();
+    if ((g.dataset.group === 'objetivo' || g.dataset.group === 'distancia') && step < 4) setTimeout(function(){ if (!next.disabled) go(); }, 380);
+  });
+});
+
+/* máscara de WhatsApp */
+var zap = $('#fZap');
+zap.addEventListener('input', function(){
+  var d = zap.value.replace(/\D/g, '').slice(0, 11), o = d;
+  if (d.length > 2) o = '(' + d.slice(0,2) + ') ' + d.slice(2);
+  if (d.length > 7) o = '(' + d.slice(0,2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
+  zap.value = o; validate();
+});
+['#fNome','#fEmail','#fLgpd'].forEach(function(id){ $(id).addEventListener('input', validate); $(id).addEventListener('change', validate); });
+
+function validate(){
+  var ok = false;
+  if (step === 1) ok = !!A.objetivo;
+  else if (step === 2) ok = A.periodo && A.dias && A.inicio && A.experiencia;
+  else if (step === 3) ok = !!A.distancia;
+  else if (step === 4) ok = $('#fNome').value.trim().length > 1 && zap.value.replace(/\D/g,'').length >= 10 && $('#fLgpd').checked;
+  else if (step === 'ok') ok = sel.dia && sel.hora;
+  next.disabled = !ok;
+}
+
+next.addEventListener('click', go);
+function go(){
+  if (next.disabled) return;
+  if (typeof step === 'number' && step < 4) return show(step + 1);
+  if (step === 4) return finishQuiz();
+  if (step === 'ok') return confirmAula();
+}
+
+/* ---------- nota de qualificação ---------- */
+function nota(){
+  var n = 0;
+  n += {'Caieiras, perto da MA20':40, 'Caieiras, mais longe':28, 'Cidade vizinha':15, 'Mais longe':0}[A.distancia] || 0;
+  n += {'Esta semana':25, 'Este mês':18, 'Só pesquisando':5}[A.inicio] || 0;
+  n += {'2':10, '3':15, '4':20, '5+':20}[A.dias] || 0;
+  n += 10; /* objetivo definido */
+  n += A.experiencia ? 5 : 0;
+  return Math.min(100, n);
+}
+
+function finishQuiz(){
+  var email = $('#fEmail').value.trim();
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $('#fErr').textContent = 'Confira o seu e-mail ou deixe em branco.'; $('#fEmail').classList.add('err'); return; }
+  $('#fErr').textContent = ''; $('#fEmail').classList.remove('err');
+  var score = nota();
+  lead = {
+    id: uuid(),
+    data: new Date().toLocaleString('pt-BR'),
+    nome: $('#fNome').value.trim(),
+    whatsapp: zap.value,
+    email: email,
+    objetivo: A.objetivo, periodo: A.periodo, dias_semana: A.dias, inicio: A.inicio, experiencia: A.experiencia,
+    distancia: A.distancia, bairro: $('#fBairro').value.trim(),
+    nota: score, status: score >= C.NOTA_MINIMA ? 'Qualificado' : 'Nutrir',
+    aula_dia: '', aula_hora: '',
+    utm_source: origem.utm_source || '', utm_campaign: origem.utm_campaign || '', utm_content: origem.utm_content || '', utm_medium: origem.utm_medium || '',
+    bio: /^bio_/.test(origem.utm_source || '') ? origem.utm_source.slice(4) : ''
+  };
+  send(lead);
+  crm('criar_lead', {p: lead});
+  track('Lead', {content_name:'Quiz aula experimental', value: score, status: lead.status});
+  if (score >= C.NOTA_MINIMA) { buildDays(); show('ok'); animateScore(score); }
+  else show('later');
+}
+
+function animateScore(score){
+  var arc = $('#ringArc'), el = $('#score'), total = 213.6, t0 = null, ring = $('#ring');
+  ring.classList.remove('lit');
+  if (REDUCED) { el.textContent = score; arc.setAttribute('stroke-dasharray', (total * score / 100) + ' ' + total); return; }
+  function ease(p){ return 1 - Math.pow(1 - p, 3); }
+  function f(ts){ if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1300), v = Math.round(score * ease(p));
+    el.textContent = v; arc.setAttribute('stroke-dasharray', (total * v / 100) + ' ' + total);
+    if (p < 1) requestAnimationFrame(f); else { ring.classList.add('lit'); burst(); } }
+  requestAnimationFrame(f);
+}
+
+/* partículas laranja quando a aula é liberada */
+function burst(){
+  var cv = $('#burst'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, P = [], t0 = null;
+  for (var i = 0; i < 46; i++) { var a = Math.random() * Math.PI * 2, sp = 5 + Math.random() * 9;
+    P.push({x:W/2 + Math.cos(a) * 150, y:H/2 + Math.sin(a) * 150, vx:Math.cos(a) * sp, vy:Math.sin(a) * sp, r:3 + Math.random() * 5, c:['#FF6A1A','#FF9A5C','#FFD2B5','#ffffff'][i % 4]}); }
+  function f(ts){ if (!t0) t0 = ts; var p = (ts - t0) / 1100; ctx.clearRect(0,0,W,H);
+    P.forEach(function(q){ q.x += q.vx; q.y += q.vy; q.vx *= .94; q.vy = q.vy * .94 + .25; ctx.globalAlpha = Math.max(0, 1 - p); ctx.fillStyle = q.c; ctx.beginPath(); ctx.arc(q.x, q.y, q.r * (1 - p * .5), 0, 7); ctx.fill(); });
+    if (p < 1) requestAnimationFrame(f); else ctx.clearRect(0,0,W,H); }
+  requestAnimationFrame(f);
+}
+
+/* ---------- agenda da aula ---------- */
+var WD = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+function buildDays(){
+  var box = $('#days'); box.innerHTML = ''; sel = {dia:'', hora:''};
+  var d = new Date(); d.setHours(0,0,0,0); var added = 0, guard = 0;
+  while (added < C.DIAS_A_FRENTE && guard < 21) {
+    guard++; d.setDate(d.getDate() + 1);
+    var hs = C.HORARIOS[d.getDay()]; if (!hs || !hs.length) continue;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'day'; b.setAttribute('aria-pressed','false');
+    var label = WD[d.getDay()] + ' ' + ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2);
+    b.dataset.label = label; b.dataset.wd = d.getDay();
+    b.innerHTML = '<small>' + WD[d.getDay()] + '</small><b>' + d.getDate() + '</b>';
+    box.appendChild(b); added++;
+  }
+  box.onclick = function(e){
+    var b = e.target.closest('.day'); if (!b) return;
+    $$('.day', box).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    sel.dia = b.dataset.label; sel.hora = ''; buildTimes(C.HORARIOS[b.dataset.wd]); validate();
+  };
+  $('#times').innerHTML = '<span class="hint" style="margin:0">Escolha um dia primeiro.</span>';
+  var pref = {'Manhã':'manhã','Tarde':'tarde','Noite':'noite'}[A.periodo] || '';
+  $('#okHint').textContent = 'Você tem o perfil ideal para a MA20. Escolha o dia da sua aula experimental' + (pref ? ', de preferência pela ' + pref + ':' : ':');
+}
+function buildTimes(list){
+  var box = $('#times'); box.innerHTML = '';
+  list.forEach(function(h){ var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = h; b.dataset.v = h; b.setAttribute('aria-pressed','false'); box.appendChild(b); });
+  box.onclick = function(e){ var b = e.target.closest('.chip'); if (!b) return; $$('.chip', box).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); sel.hora = b.dataset.v; validate(); };
+}
+
+function confirmAula(){
+  lead.aula_dia = sel.dia; lead.aula_hora = sel.hora; lead.status = 'Aula agendada';
+  send(lead);
+  crm('agendar_aula', {p_id: lead.id, p_dia: sel.dia, p_hora: sel.hora});
+  track('Schedule', {content_name:'Aula experimental'});
+  var msg = 'Olá! Liberei minha aula experimental pelo site da MA20.\n\n' +
+    'Nome: ' + lead.nome + '\nDia: ' + sel.dia + ' às ' + sel.hora + '\nObjetivo: ' + lead.objetivo + '\nPrefiro treinar: ' + lead.periodo + '\n\nPodem confirmar?';
+  $('#zapBtn').href = 'https://wa.me/' + C.WHATSAPP + '?text=' + encodeURIComponent(msg);
+  $('#sum').innerHTML = '';
+  [['Dia', sel.dia], ['Horário', sel.hora], ['Objetivo', lead.objetivo], ['Local', C.ENDERECO || 'MA20 Fitness · Caieiras']].forEach(function(r){
+    var row = document.createElement('div'); var a = document.createElement('span'); a.textContent = r[0]; var b = document.createElement('b'); b.textContent = r[1]; row.appendChild(a); row.appendChild(b); $('#sum').appendChild(row);
+  });
+  show('done');
+}
+
+/* ---------- CRM (Supabase) ---------- */
+function uuid(){
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c){ var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+}
+var fila = Promise.resolve();
+function crm(fn, body){
+  if (!C.SUPABASE_URL || !C.SUPABASE_KEY) return;
+  /* em fila: o agendamento só sai depois que o lead foi criado */
+  fila = fila.then(function(){
+    return fetch(C.SUPABASE_URL + '/rest/v1/rpc/' + fn, {
+      method:'POST', keepalive:true,
+      headers:{'Content-Type':'application/json', 'apikey':C.SUPABASE_KEY},
+      body: JSON.stringify(body)
+    }).catch(function(){});
+  });
+}
+
+/* ---------- envio para a planilha (opcional) ---------- */
+function send(data){
+  if (!C.SHEETS_URL) return;
+  try {
+    fetch(C.SHEETS_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(data) });
+  } catch(e){}
+}
+})();
+</script>
+</body>
+</html>
