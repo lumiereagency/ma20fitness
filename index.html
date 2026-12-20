@@ -28,6 +28,7 @@
 <link rel="preload" as="image" href="img/logo-ma20.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="/js/rastreio.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <script>
@@ -44,13 +45,13 @@ window.LINKS = {
   LOJA_LINK: "https://www.usepz.com.br/",  // loja oficial PZ, a marca do Marcos
   MAPS_LINK: "https://maps.google.com/?q=MA20+Fitness+Caieiras",
   APP_EM_BREVE: true,                 // card do app de janeiro (leva para o Grupo VIP)
+  VIP_PAGINA: "/vip/",               // página do Grupo VIP (o botão de lá leva ao WhatsApp)
   REDES: {                            // deixe "" para esconder
     INSTAGRAM_MA20: "https://instagram.com/academiama20fitness",
     INSTAGRAM_MARCOS: "",
     TIKTOK: "",
     YOUTUBE: ""
   },
-  PIXEL_ID: ""                        // Pixel da Meta. Deixe "" para desativar.
 };
 </script>
 
@@ -279,17 +280,18 @@ if (bioDe === 'marcos') {
 /* origem para medir os cliques e as conversões no quiz */
 function comOrigem(url, card){
   if (!url || /^https?:\/\//.test(url)) return url;
+  if (window.MA20T && MA20T.origem().utm_source) return MA20T.comOrigem(url);
   return url + (url.indexOf('?') < 0 ? '?' : '&') + 'utm_source=bio_' + bioDe + '&utm_medium=link_na_bio&utm_content=' + card;
 }
 
 /* cards */
 var cards = [];
-cards.push({cls:'vip', id:'grupo_vip', href:L.VIP_LINK || '', ic:'i-crown', pill: L.VIP_LINK ? 'Vagas limitadas' : 'Abre em breve', t:'Grupo VIP do Assunção', s:'Bastidores, novidades e condições exclusivas.', ev:'Contact'});
+cards.push({cls:'vip', id:'grupo_vip', href:L.VIP_PAGINA ? comOrigem(L.VIP_PAGINA, 'grupo_vip') : (L.VIP_LINK || ''), self:!!L.VIP_PAGINA, ic:'i-crown', pill: L.VIP_LINK ? 'Vagas limitadas' : 'Abre em breve', t:'Grupo VIP do Assunção', s:'Bastidores, novidades e condições exclusivas.', ev:'Contact'});
 if (L.AULA_LINK) cards.push({cls:'aula', id:'aula_experimental', href:comOrigem(L.AULA_LINK, 'aula_experimental'), ic:'i-ticket', t:'Ganhe sua aula experimental', s:'4 perguntas e sua primeira aula é grátis.', ev:'ViewContent', self:true});
 if (L.LOJA_LINK) cards.push({cls:'loja', id:'loja_pz', href:L.LOJA_LINK + (L.LOJA_LINK.indexOf('?') < 0 ? '?' : '&') + 'utm_source=ma20fitness&utm_medium=link_na_bio&utm_content=bio_' + bioDe, ic:'i-bag', pill:'Loja oficial', t:'Vista o estilo PZ', s:'A marca do Marcos Assunção.', ev:'ViewContent'});
 if (L.WHATSAPP) cards.push({id:'whatsapp_recepcao', href:'https://wa.me/' + L.WHATSAPP + '?text=' + encodeURIComponent(L.WHATSAPP_MSG), ic:'i-chat', t:'Fale com a recepção', s:'Tire suas dúvidas pelo WhatsApp.', ev:'Contact'});
 if (L.MAPS_LINK) cards.push({id:'como_chegar', href:L.MAPS_LINK, ic:'i-pin', t:'Como chegar', s:'Rota até a MA20, em Caieiras.', ev:'FindLocation'});
-if (L.APP_EM_BREVE) cards.push({cls:'soon', id:'app_em_breve', href:L.VIP_LINK || '', ic:'i-phone', t:'App MA20', tag:'Em breve', s:'Quem está no Grupo VIP sabe primeiro.'});
+if (L.APP_EM_BREVE) cards.push({cls:'soon', id:'app_em_breve', href:L.VIP_PAGINA ? comOrigem(L.VIP_PAGINA, 'app_em_breve') : (L.VIP_LINK || ''), self:!!L.VIP_PAGINA, ic:'i-phone', t:'App MA20', tag:'Em breve', s:'Quem está no Grupo VIP sabe primeiro.'});
 
 var list = document.getElementById('list'), START = REDUCED ? 0 : 1.6;
 cards.forEach(function(c, n){
@@ -335,12 +337,8 @@ if (!REDUCED) {
   else addEventListener('deviceorientation', function(e){ if (e.gamma == null) return; lean(Math.max(-1, Math.min(1, e.gamma / 40)) * .5, Math.max(-1, Math.min(1, (e.beta - 45) / 40)) * .5); });
 }
 
-/* Pixel da Meta */
-if (L.PIXEL_ID) {
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', L.PIXEL_ID); fbq('track', 'PageView', {bio: bioDe});
-}
-function track(ev, data){ try { if (window.fbq) fbq('track', ev, data || {}); } catch(e){} }
+/* rastreio: Pixel, GA4 e GTM ficam em /js/rastreio.js */
+function track(ev, data){ try { window.MA20T && MA20T.track(ev, data); } catch(e){} }
 })();
 </script>
 </body>

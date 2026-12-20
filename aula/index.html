@@ -27,6 +27,7 @@
 <meta name="theme-color" content="#0A0A0A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="/js/rastreio.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <script>
@@ -44,7 +45,6 @@ window.MA20 = {
   SUPABASE_KEY: "sb_publishable_BjxlQ1GUZ1KtRPHkzVjrpQ_WmVtctbM",
   SHEETS_URL: "",
   // ID do Pixel da Meta. Deixe "" para desativar.
-  PIXEL_ID: "",
   // Endereço e horário de funcionamento exibidos no site
   ENDERECO: "",          // ex.: "Rua X, 123 · Centro · Caieiras/SP" (vazio = só "Caieiras · SP")
   MAPS_LINK: "https://maps.google.com/?q=MA20+Fitness+Caieiras",
@@ -590,11 +590,8 @@ var qs = new URLSearchParams(location.search), origem = {};
 try { if (Object.keys(origem).length) sessionStorage.setItem('ma20_utm', JSON.stringify(origem)); else origem = JSON.parse(sessionStorage.getItem('ma20_utm') || '{}'); } catch(e){}
 
 /* ---------- Pixel da Meta ---------- */
-if (C.PIXEL_ID) {
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', C.PIXEL_ID); fbq('track', 'PageView');
-}
-function track(ev, data){ try { if (window.fbq) fbq('track', ev, data || {}); } catch(e){} }
+/* rastreio: Pixel, GA4 e GTM ficam em /js/rastreio.js */
+function track(ev, data){ try { window.MA20T && MA20T.track(ev, data); } catch(e){} }
 
 /* ---------- estado do quiz ---------- */
 var qz = $('#qz'), next = $('#qNext'), back = $('#qBack'), prog = $('#qProg'), count = $('#qCount'), foot = $('#qFoot');
