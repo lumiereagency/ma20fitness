@@ -5,7 +5,7 @@
 window.RASTREIO = {
   META_PIXEL_ID: "",   // Pixel da Meta (só números). Ex.: "123456789012345"
   GA4_ID: "",          // Google Analytics 4, opcional. Ex.: "G-XXXXXXXXXX"
-  GTM_ID: ""           // Google Tag Manager, opcional. Ex.: "GTM-XXXXXXX"
+  GTM_ID: "GTM-5X9XWTG3"   // Google Tag Manager do gestor de tráfego
 };
 
 (function(){
